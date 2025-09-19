@@ -1,0 +1,126 @@
+/* Fundo geral com degradê suave e imagem de fundo translúcida */
+body {
+  font-family: Arial, sans-serif;
+  background:
+    linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+    url("../css/paletacoresemgiro.jpg") no-repeat center center fixed,
+    linear-gradient(to bottom, #c7e9d1 5%, #5a7e6e 50%, #00662e 100%);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  color: #233321;
+}
+
+/* Container centralizado e translúcido */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.7); /* branco translúcido */
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  color: #050505;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+/* Campos de formulário */
+input,
+button {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #b2dfdb;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid #1976d2;
+}
+
+/* Botões padrão */
+.btn,
+button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 8px 4px;
+  transition: background 0.2s;
+}
+
+.btn:hover,
+button:hover {
+  background: #388e3c;
+}
+
+/* Seções de conteúdo */
+.servicos,
+.cores,
+.produtos {
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  margin: 32px auto;
+  max-width: 700px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Título com ícone */
+h2 img {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Imagens de cores (em linha) */
+.imagens-cores {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+/* Imagens de produtos (em grade 5x2) */
+.imagens-produtos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+/* Estilo das imagens */
+.imagens-cores img,
+.imagens-produtos img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: transform 0.2s;
+}
+
+.imagens-cores img:hover,
+.imagens-produtos img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(25,118,210,0.15);
+}
+
+/* Espaço extra acima do botão de login */
+.login-btn {
+  margin-top: 24px;
+}
+
+/* Espaço extra acima do botão Home */
+.btn.home-btn {
+  margin-top: 34px;
+}
+
+.home-btn {
+  display: block;
+  width: fit-content;
+  margin: 28px auto 0 auto; /* 28px acima, centralizado */
+}

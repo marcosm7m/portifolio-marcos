@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Área Restrita - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container" id="login-area">
+    <h2>Área Restrita</h2>
+    <input type="password" id="admin-pass" placeholder="Senha de admin">
+    <button onclick="loginAdmin()">Entrar</button>
+    <button onclick="voltarHome()">Voltar para Home</button>
+    <p id="login-erro" style="color:red;"></p>
+  </div>
+
+  <div class="container" id="admin-area" style="display:none;">
+    <h2>Painel do Admin</h2>
+    <label for="destaque">Texto do destaque:</label>
+    <input type="text" id="destaque" value="">
+    <button onclick="salvarAlteracoes()">Salvar Destaque</button>
+    <hr>
+    <button onclick="mostrarEditor()">Editar informações da Home</button>
+   <div id="editor-home" style="display:none; margin-top:20px; max-width:900px;">
+  <label for="conteudo-home">Conteúdo da Home:</label><br>
+  <textarea id="conteudo-home" rows="16" style="width:100%; font-size:1.1rem; min-height:300px;"></textarea><br>
+  <button onclick="salvarConteudoHome()">Salvar Conteúdo</button>
+  <p id="msg-home" style="color:green;"></p>
+</div>
+    <button onclick="voltarHome()">Voltar para Home</button>
+    <p id="salvo-msg" style="color:green;"></p>
+  </div>
+
+  <script>
+    const senhaAdmin = "123456";
+
+    function voltarHome() {
+      window.location.href = "../home/index.html";
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("admin-pass").value;
+      if (pass === senhaAdmin) {
+        document.getElementById("login-area").style.display = "none";
+        document.getElementById("admin-area").style.display = "block";
+        // Carrega valor salvo APÓS login
+        const salvo = localStorage.getItem("destaque");
+        if (salvo) document.getElementById("destaque").value = salvo;
+        // Carrega conteúdo da home
+        const conteudo = localStorage.getItem("conteudoHome");
+        if (conteudo) document.getElementById("conteudo-home").value = conteudo;
+      } else {
+        document.getElementById("login-erro").innerText = "Senha incorreta!";
+      }
+    }
+
+    function salvarAlteracoes() {
+      const valor = document.getElementById("destaque").value;
+      localStorage.setItem("destaque", valor);
+      document.getElementById("salvo-msg").innerText = "Destaque salvo!";
+    }
+
+    function mostrarEditor() {
+      document.getElementById("editor-home").style.display = "block";
+    }
+
+    function salvarConteudoHome() {
+      const conteudo = document.getElementById("conteudo-home").value;
+      localStorage.setItem("conteudoHome", conteudo);
+      document.getElementById("msg-home").innerText = "Conteúdo da Home salvo!";
+    }
+  </script>
+</body>
+</html>

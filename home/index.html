@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ColorArt - Bem-vindo</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Bem-vindo ao ColorArt</h1>
+    <p id="destaque-home"></p>
+    <p>Transforme seus ambientes com as cores certas!</p>
+  </div>
+
+  <div id="conteudo-home"></div>
+  
+  <section class="servicos">
+    <h2>Nossos tipos de tinta</h2>
+    <ul>
+      <li><strong>Tinta Acrílica:</strong> Ideal para ambientes internos e externos, resistente à umidade.</li>
+      <li><strong>Tinta Látex PVA:</strong> Econômica e fácil de aplicar, perfeita para áreas internas secas.</li>
+      <li><strong>Tinta Epóxi:</strong> Alta durabilidade, indicada para pisos e superfícies metálicas.</li>
+      <li><strong>Esmalte Sintético:</strong> Acabamento brilhante para madeira e metal.</li>
+    </ul>
+  </section>
+
+  <section class="cores">
+    <h2>Requisitos para uma pintura perfeita</h2>
+    <ol>
+      <li><strong>Preparação da superfície:</strong> Limpeza, lixamento e correção de imperfeições.</li>
+      <li><strong>Escolha da tinta adequada:</strong> Verifique o tipo de superfície e o ambiente.</li>
+      <li><strong>Uso de ferramentas corretas:</strong> Rolo, pincel ou compressor, conforme o tipo de tinta.</li>
+      <li><strong>Aplicação em camadas:</strong> Duas ou mais demãos garantem cobertura uniforme.</li>
+      <li><strong>Tempo de secagem:</strong> Respeite o intervalo entre demãos para evitar manchas.</li>
+    </ol>
+  </section>
+
+  <section class="produtos">
+    <h2>Dicas de especialistas</h2>
+    <ul>
+      <li>Evite pintar em dias muito úmidos ou chuvosos.</li>
+      <li>Use fita crepe para proteger rodapés e molduras.</li>
+      <li>Teste a cor em uma pequena área antes de aplicar em todo o ambiente.</li>
+    </ul>
+  </section>
+
+  <section class="produtos">
+    <h2>Produtos em destaque</h2>
+    <div class="imagens-produtos">
+      <img src="../css/tintas/tintaacrilica.jpg" alt="Tinta acrílica">
+      <img src="../css/tintas/tintaepoxi.jpg" alt="Tinta epóxi">
+      <img src="../css/tintas/pincel.jpg" alt="Pincel profissional">
+      <img src="../css/tintas/rolo.jpg" alt="Rolo de pintura">
+      <img src="../css/tintas/tintaesmalte.jpg" alt="Esmalte sintético">
+    </div>
+  </section>
+
+  <section class="container">
+    <button id="btn-orcamento" class="btn" type="button" onclick="mostrarOrcamento()">Solicite um orçamento</button>
+    <div id="area-orcamento" style="display:none;">
+      <p>Preencha o formulário abaixo para solicitar seu orçamento:</p>
+      <form id="form-orcamento" onsubmit="enviarOrcamento(event)">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+        <br>
+        <label for="endereco">Endereço:</label>
+        <input type="text" id="endereco" name="endereco" required>
+        <br>
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" required value="+55">
+        <br>
+        <button type="submit" class="btn">Enviar Orçamento</button>
+      </form>
+      <p id="mensagem-orcamento" style="color:green;"></p>
+      <a id="enviar-sms-link" style="display:none;" class="btn"></a>
+    </div>
+  </section>
+
+  <div class="container">
+    <a href="../login/index2.html?dest=servicos" class="btn">Nossos Serviços</a>
+    <a href="../login/index2.html?dest=historia" class="btn">Nossa História</a>
+    <a href="../login/index2.html" class="btn">Login</a>
+  </div>
+
+  <script>
+    function mostrarOrcamento() {
+      var area = document.getElementById("area-orcamento");
+      if (area.style.display === "none") {
+        area.style.display = "block";
+        document.getElementById("btn-orcamento").style.display = "none";
+      }
+    }
+    function enviarOrcamento(event) {
+      event.preventDefault();
+      document.getElementById("mensagem-orcamento").innerText = "Orçamento enviado com sucesso! Em breve entraremos em contato.";
+      const telefone = document.getElementById("telefone").value;
+      const smsLink = `sms:${telefone}?body=Olá, recebemos sua solicitação de orçamento!`;
+      const link = document.getElementById("enviar-sms-link");
+      link.href = smsLink;
+      link.innerText = "Clique aqui para enviar um SMS de confirmação";
+      link.style.display = "inline";
+      document.getElementById("form-orcamento").reset();
+    }
+    window.onload = function() {
+      const destaque = localStorage.getItem("destaque");
+      if (destaque) {
+        document.getElementById("destaque-home").innerText = destaque;
+      }
+    };
+  </script>
+</body>
+</html>
